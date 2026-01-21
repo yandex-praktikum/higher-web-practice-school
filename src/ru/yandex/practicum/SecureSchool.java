@@ -1,31 +1,33 @@
 package ru.yandex.practicum;
 
+import org.w3c.dom.ranges.Range;
+import ru.yandex.practicum.impl.SchoolRoleImpl;
 import ru.yandex.practicum.impl.SecureStateImpl;
 
+import java.util.Arrays;
 import java.util.Map;
 import java.util.Scanner;
 
-public class SecureSchool {
+public class SecureSchool extends SecureStateImpl{
 
-    private static String currentUser;
-    private static final SecureState state = new SecureStateImpl();
+    private static final SecureStateImpl state = new SecureStateImpl();
     private static final Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
-        String command = "X";
+        String command = "A";
+        
         do {
             showState();
-            if (currentUser == null) {
+            if (state.currentUser == null) {
                 showLogin();
             } else {
                 command = showMenu();
-                state.doAction(currentUser, command.split(" "));
-                if(command.equals("Q")){
-                    currentUser = null;
-                }
+                String [] commandParts = command.split(" ");
+                String action = commandParts[0];
+                String [] arguments = Arrays.copyOfRange(commandParts, 1, commandParts.length);
+                state.doAction(action, arguments);
             }
-        } while (command.equals("X"));
-        showHistory();
+        } while (!"X".equalsIgnoreCase(command));
     }
 
     private static String showMenu() {
@@ -64,7 +66,7 @@ public class SecureSchool {
                     } else {
                         try {
                             int area = Integer.parseInt(commandParts[1]);
-                            if (area > 1 && area <= 3) {
+                            if (area >= 1 && area <= 3) {
                                 if (commandParts.length > 2) {
                                     System.out.println("Too many arguments");
                                     command = null;
@@ -103,7 +105,8 @@ public class SecureSchool {
         String login = scanner.nextLine();
         System.out.println("Введите пароль:");
         String password = scanner.nextLine();
-        currentUser = state.doAction("login", login, password);
+        String result = state.doAction("login", login, password);
+        System.out.println(result);
     }
 
     private static void showState() {
