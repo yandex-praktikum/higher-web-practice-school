@@ -24,9 +24,6 @@ public class SecureDatabase {
             "1!", "2@",  "3#", "4$", "??", "5%", "6^", "7&", "**"
     };
 
-    public static final String[] ROLES = {
-            "ADMIN", "CHIEF", "TEACHER", "GUARD", "STUDENT", "PARENT"
-    };
 
     public static final String[][] USER_ROLES = {
             {"GUARD"},
@@ -38,10 +35,6 @@ public class SecureDatabase {
             {"TEACHER"},
             {"CHIEF"},
             {"ADMIN"}
-    };
-
-    public static final String[] ACTIONS = {
-            "enter", "leave", "watch", "edit"
     };
 
     public static final String[] AREA = {

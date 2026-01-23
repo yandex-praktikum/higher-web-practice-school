@@ -1,15 +1,11 @@
 package ru.yandex.practicum.impl;
 import ru.yandex.practicum.*;
-
-import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 public class SecureStateImpl implements SecureState {
     public User currentUser;
     String actionString;
-
     private final List<Object> actionHistory = new ArrayList<>();
 
 
@@ -111,20 +107,28 @@ public class SecureStateImpl implements SecureState {
             case "J":
                 String watch = "watch:journal";
                 String watchCond = "watch:journal?";
-                String edit = "edit:journal";
+                String watchAdmin = "watch";
 
-                if (currentUser.getRole().isAllowed(watch)) {
+                if (currentUser.getRole().isAllowed(watch) || currentUser.getRole().isAllowed(watchAdmin)) {
                     System.out.println("Просмотр журнала разрешён");
                     actionHistory.add(currentUser.getLogin() + " Просмотр журнала разрешён");
                 } else if (currentUser.getRole().isAllowed(watchCond)) {
                     System.out.println("Просмотр журнала возможен только при учителе");
                     actionHistory.add(currentUser.getLogin() + " Просмотр журнала при учителе");
-                } else if (currentUser.getRole().isAllowed(edit)) {
-                    System.out.println("Редактирование журнала разрешено");
-                    actionHistory.add(currentUser.getLogin() + " Редактирование журнала разрешено");
                 } else {
                     System.out.println("Просмотр журнала запрещён");
                     actionHistory.add(currentUser.getLogin() + " Просмотр журнала запрещён");
+                }
+                break;
+
+            case "C" :
+                String edit = "edit:journal";
+                if (currentUser.getRole().isAllowed(edit)) {
+                    System.out.println("Редактирование журнала разрешено");
+                    actionHistory.add(currentUser.getLogin() + " Редактирование журнала разрешено");
+                } else {
+                    System.out.println("Редактирование журнала запрещено");
+                    actionHistory.add(currentUser.getLogin() + " Редактирование журнала запрещено");
                 }
                 break;
 

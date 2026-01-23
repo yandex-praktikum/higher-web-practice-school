@@ -1,11 +1,6 @@
 package ru.yandex.practicum;
-
-import org.w3c.dom.ranges.Range;
-import ru.yandex.practicum.impl.SchoolRoleImpl;
 import ru.yandex.practicum.impl.SecureStateImpl;
-
 import java.util.Arrays;
-import java.util.Map;
 import java.util.Scanner;
 
 public class SecureSchool extends SecureStateImpl{
@@ -38,6 +33,7 @@ public class SecureSchool extends SecureStateImpl{
         System.out.println("     4) Class A, B, C, or D");
         System.out.println("L) Leave area");
         System.out.println("J) Watch journal");
+        System.out.println("C) Edit journal");
         System.out.println("H) Show action history");
         System.out.println("Q) Logout");
         System.out.println();
@@ -54,6 +50,7 @@ public class SecureSchool extends SecureStateImpl{
                 case "Q":
                 case "H":
                 case "X":
+                case "C":
                     if (commandParts.length > 1) {
                         System.out.println("Too many arguments");
                         command = null;
