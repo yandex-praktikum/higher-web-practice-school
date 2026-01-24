@@ -2,35 +2,66 @@ package ru.yandex.practicum;
 
 import ru.yandex.practicum.impl.SecureStateImpl;
 
-import java.util.Map;
 import java.util.Scanner;
 
+/**
+ * Основной класс приложения "Волшебная школа".
+ * Реализует консольный интерфейс для управления доступом в школу.
+ *
+ * @author YandexPracticum
+ * @version 1.0.0 base version
+ */
 public class SecureSchool {
 
     private static String currentUser;
     private static final SecureState state = new SecureStateImpl();
     private static final Scanner scanner = new Scanner(System.in);
 
+    /**
+     * Точка входа в приложение.
+     *
+     * @param args аргументы командной строки
+     */
     public static void main(String[] args) {
-        String command = "X";
+        String command = " ";
         do {
             showState();
             if (currentUser == null) {
                 showLogin();
             } else {
                 command = showMenu();
-                state.doAction(currentUser, command.split(" "));
-                if(command.equals("Q")){
-                    currentUser = null;
+                if (command != null) {
+                    String[] parts = command.trim().split("\\s+");
+                    String action = parts[0].toUpperCase();
+                    String[] argsParts = parts.length > 1
+                            ? java.util.Arrays.copyOfRange(parts, 1, parts.length)
+                            : new String[0];
+
+                    String result = state.doAction(action, argsParts);
+
+                    if (result != null && !result.isBlank() && !"OK".equalsIgnoreCase(result)) {
+                        System.out.println(result);
+                    }
+
+                    if ("H".equals(action)) {
+                        showHistory();
+                    }
+
+                    if ("Q".equals(action)) {
+                        currentUser = null;
+                    }
                 }
             }
-        } while (command.equals("X"));
+        } while (!"X".equals(command));
         showHistory();
     }
 
+    /**
+     * Отображает меню действий для авторизованного пользователя.
+     */
     private static String showMenu() {
         System.out.println("== [ Menu ] ==");
-        System.out.println("E) Enter area:   \n      1) School ");
+        System.out.println("E) Enter area:   \n     1) School ");
         System.out.println("     2) Owl Cabin");
         System.out.println("     3) Teachers Room");
         System.out.println("     4) Class A, B, C, or D");
@@ -64,7 +95,7 @@ public class SecureSchool {
                     } else {
                         try {
                             int area = Integer.parseInt(commandParts[1]);
-                            if (area > 1 && area <= 3) {
+                            if (area >= 1 && area <= 3) {
                                 if (commandParts.length > 2) {
                                     System.out.println("Too many arguments");
                                     command = null;
@@ -98,6 +129,9 @@ public class SecureSchool {
         return command;
     }
 
+    /**
+     * Отображает форму входа в систему.
+     */
     private static void showLogin() {
         System.out.println("Введите логин:");
         String login = scanner.nextLine();
@@ -106,6 +140,9 @@ public class SecureSchool {
         currentUser = state.doAction("login", login, password);
     }
 
+    /**
+     * Отображает текущее состояние школы.
+     */
     private static void showState() {
         StringBuilder stateBuilder = new StringBuilder("--===[ MAGIC SCHOOL ]===--\n");
         for(Object area: state.getAreaList()){
@@ -114,11 +151,13 @@ public class SecureSchool {
         System.out.println(stateBuilder);
     }
 
+    /**
+     * Отображает историю действий.
+     */
     private static void showHistory() {
         System.out.println("-- [ DAILY HISTORY ] --");
         for(Object action:  state.getActionHistory()){
             System.out.println(action);
         }
     }
-
 }
